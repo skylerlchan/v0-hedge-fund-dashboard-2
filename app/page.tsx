@@ -8,7 +8,7 @@ import {
   ResizableHandle,
 } from "@/components/ui/resizable"
 import { PortfolioHub } from "@/components/portfolio-hub"
-import { MorningBrief } from "@/components/research/morning-brief"
+
 import { AIChatPanel } from "@/components/ai-chat-panel"
 import { ThemeToggle } from "@/components/theme-toggle"
 
@@ -76,27 +76,18 @@ export default function Page() {
             </>
           )}
 
-          {/* Center Panel - News Feed */}
-          <ResizablePanel defaultSize={rightCollapsed && leftCollapsed ? 100 : leftCollapsed ? 72 : rightCollapsed ? 82 : 54} minSize={30}>
-            <MorningBrief />
-          </ResizablePanel>
-
           {/* Right Panel - AI Chat */}
           {!rightCollapsed && (
-            <>
-              <ResizableHandle className="w-px bg-border hover:bg-muted-foreground/20 transition-colors" />
-              <ResizablePanel
-                defaultSize={28}
-                minSize={20}
-                maxSize={45}
-                className="min-w-0"
-              >
-                <AIChatPanel
-                  isCollapsed={false}
-                  onToggle={() => setRightCollapsed(true)}
-                />
-              </ResizablePanel>
-            </>
+            <ResizablePanel
+              defaultSize={leftCollapsed ? 100 : 82}
+              minSize={50}
+              className="min-w-0"
+            >
+              <AIChatPanel
+                isCollapsed={false}
+                onToggle={() => setRightCollapsed(true)}
+              />
+            </ResizablePanel>
           )}
         </ResizablePanelGroup>
 
