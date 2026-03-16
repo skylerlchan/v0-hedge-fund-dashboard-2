@@ -340,10 +340,10 @@ export function PortfolioHub({
             </div>
           )}
 
-          {/* Chat History - Flat */}
+          {/* Your Chats - Flat */}
           <div>
             <h3 className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-              Chat History
+              Your Chats
             </h3>
             <div className="flex flex-col">
               {recentChats.map((chat) => (
