@@ -319,27 +319,6 @@ export function PortfolioHub({
 
       <ScrollArea className="flex-1">
         <div className="flex flex-col gap-4 p-3">
-          {/* Human Input Needed - Most Prominent */}
-          {hasAlerts && (
-            <div>
-              <div className="mb-2 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-[10px] font-semibold uppercase tracking-wider text-red-600">
-                    Needs Your Input
-                  </h3>
-                  <Badge className="h-4 px-1.5 text-[10px] font-medium bg-red-500 text-white">
-                    {alertsNeedingInput.length}
-                  </Badge>
-                </div>
-              </div>
-              <div className="flex flex-col gap-2.5">
-                {alertsNeedingInput.map((alert) => (
-                  <HumanInputCard key={alert.id} alert={alert} />
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* Your Chats - Flat */}
           <div>
             <h3 className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
